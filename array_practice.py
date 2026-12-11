@@ -143,3 +143,8 @@ array_time_ms = (time.perf_counter() - array_start) * 1000 / repeat_count
 
 print(f"loop_score={loop_score} array_score={array_score}")
 print(f"loop {loop_time_ms:.4f} ms / array {array_time_ms:.4f} ms ({repeat_count}회 평균)")
+
+# AI 초안: 실행할 때마다 같은 배열이 출력되는지와 shape을 확인한다.
+bonus_rng = np.random.default_rng(42)
+bonus_array = bonus_rng.integers(0, 10, size=(4, 3, 2))
+print(f"bonus_array={bonus_array} shape={bonus_array.shape}")
