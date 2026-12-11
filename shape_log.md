@@ -13,7 +13,7 @@
 | `table[::2, :2]` | (2, 2) | (2, 2) |  |
 | `table[:, 1].T` | (4, 1) | (4,) | `table[:, 1]`이 1차원 배열이므로 `.T`를 적용해도 shape이 바뀌지 않는다. |
 | `table @ np.ones((3, 2), dtype=int)` | (4, 2) | (4, 2) |  |
-| `table @ np.ones((4, 2), dtype=int)` | 오류 | 오류: `ValueError` (입력 크기 4와 3이 맞지 않음) |  |
+| `table @ np.ones((4, 2), dtype=int)` | 오류 | `ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (size 4 is different from 3)` |  |
 
 ## 브로드캐스팅 예측표
 
@@ -38,6 +38,6 @@ shape 길이가 다르면 짧은 쪽 앞에 1을 붙여서 오른쪽부터 맞�
 
 | 평균을 구하는 축 | 실행 전 예상 shape | 실제 shape | 예측과 다르면 이유 |
 |---|---|---|---|
-| `axis=0` | (2,3) |  |  |
-| `axis=1` | (4,2) |  |  |
-| `axis=2` | (4,3) |  |  |
+| `axis=0` | (2,3) | (3, 2) | 첫 번째 축을 제외한 나머지 축은 원래 순서인 3, 2로 남는다. |
+| `axis=1` | (4,2) | (4, 2) |  |
+| `axis=2` | (4,3) | (4, 3) |  |

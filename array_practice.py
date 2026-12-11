@@ -148,3 +148,11 @@ print(f"loop {loop_time_ms:.4f} ms / array {array_time_ms:.4f} ms ({repeat_count
 bonus_rng = np.random.default_rng(42)
 bonus_array = bonus_rng.integers(0, 10, size=(4, 3, 2))
 print(f"bonus_array={bonus_array} shape={bonus_array.shape}")
+
+# AI 초안: 축별 평균의 값과 shape을 출력해 예측과 비교한다.
+bonus_mean_axis0 = np.mean(bonus_array, axis=0)
+bonus_mean_axis1 = np.mean(bonus_array, axis=1)
+bonus_mean_axis2 = np.mean(bonus_array, axis=2)
+print(f"axis=0 mean={bonus_mean_axis0} shape={bonus_mean_axis0.shape}")
+print(f"axis=1 mean={bonus_mean_axis1} shape={bonus_mean_axis1.shape}")
+print(f"axis=2 mean={bonus_mean_axis2} shape={bonus_mean_axis2.shape}")
