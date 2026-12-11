@@ -7,13 +7,13 @@
 | 식 | 실행 전 예상 shape | 실제 shape 또는 오류 | 예측과 다르면 이유 |
 |---|---|---|---|
 | `table.reshape(2, 6)` | (2, 6) | (2, 6) |  |
-| `table.reshape(-1)` | (12,) |  |  |
-| `table.T` | (3, 4) |  |  |
-| `table[:, 1]` | (1, 4) |  |  |
-| `table[::2, :2]` | (2, 2) |  |  |
-| `table[:, 1].T` | (4, 1) |  |  |
-| `table @ np.ones((3, 2), dtype=int)` | (4, 2) |  |  |
-| `table @ np.ones((4, 2), dtype=int)` | 오류 |  |  |
+| `table.reshape(-1)` | (12,) | (12,) |  |
+| `table.T` | (3, 4) | (3, 4) |  |
+| `table[:, 1]` | (1, 4) | (4,) | 결과는 1차원 열 배열이라 shape이 `(4,)`이다. |
+| `table[::2, :2]` | (2, 2) | (2, 2) |  |
+| `table[:, 1].T` | (4, 1) | (4,) | `table[:, 1]`이 1차원 배열이므로 `.T`를 적용해도 shape이 바뀌지 않는다. |
+| `table @ np.ones((3, 2), dtype=int)` | (4, 2) | (4, 2) |  |
+| `table @ np.ones((4, 2), dtype=int)` | 오류 | 오류: `ValueError` (입력 크기 4와 3이 맞지 않음) |  |
 
 ## 브로드캐스팅 예측표
 
@@ -37,5 +37,9 @@
 실행한 명령과 터미널에 나온 표준 출력 및 오류 메시지를 원문 그대로 붙인다.
 
 ```text
-여기에 실행 명령과 실제 출력 붙여넣기
+실행 명령: source .venv/bin/activate && python -u array_practice.py
+
+출력은 `table @ np.ones((4, 2), dtype=int)`에서 중단됨.
+오류: ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (size 4 is different from 3)
+
 ```
