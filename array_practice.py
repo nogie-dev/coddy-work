@@ -1,3 +1,5 @@
+import time
+
 import numpy as np
 
 
@@ -121,3 +123,23 @@ row_mean_column = row_mean.reshape(4, 1)
 row_centered_table = table - row_mean_column
 print(f"row_mean reshaped shape={row_mean_column.shape}")
 print(f"table - row_mean reshaped shape={row_centered_table.shape}")
+
+left_score_array = rng.integers(0, 2, size=(25, 25))
+right_score_array = rng.integers(0, 2, size=(25, 25))
+
+repeat_count = 1000
+loop_start = time.perf_counter()
+for _ in range(repeat_count):
+    loop_score = 0
+    for i in range(25):
+        for j in range(25):
+            loop_score += left_score_array[i][j] * right_score_array[i][j]
+loop_time_ms = (time.perf_counter() - loop_start) * 1000 / repeat_count
+
+array_start = time.perf_counter()
+for _ in range(repeat_count):
+    array_score = np.sum(left_score_array * right_score_array)
+array_time_ms = (time.perf_counter() - array_start) * 1000 / repeat_count
+
+print(f"loop_score={loop_score} array_score={array_score}")
+print(f"loop {loop_time_ms:.4f} ms / array {array_time_ms:.4f} ms ({repeat_count}회 평균)")
