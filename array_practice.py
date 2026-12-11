@@ -60,10 +60,64 @@ print(f"score_cross={score_cross}")
 print(f"cross_pattern * x_filter={x_product}")
 print(f"score_x={score_x}")
 
+# AI 초안: p와 q의 * 및 @ 결과를 출력해 두 연산을 비교한다.
+p = np.array([
+    [2, 0],
+    [1, 3],
+])
+q = np.array([
+    [1, 4],
+    [2, 5],
+])
+print(f"p={p}")
+print(f"q={q}")
+print(f"p * q={p * q}")
+print(f"p @ q={p @ q}")
+
+# AI 초안: 성공·실패하는 행렬 곱의 결과와 오류 출력을 확인한다.
 table_product = table @ np.ones((3, 2), dtype=int)
 print(f"table @ np.ones((3, 2))={table_product}")
 print(f"table @ np.ones((3, 2)) shape={table_product.shape}")
 
-incompatible_product = table @ np.ones((4, 2), dtype=int)
-print(f"table @ np.ones((4, 2))={incompatible_product}")
-print(f"table @ np.ones((4, 2)) shape={incompatible_product.shape}")
+try:
+    incompatible_product = table @ np.ones((4, 2), dtype=int)
+    print(f"table @ np.ones((4, 2))={incompatible_product}")
+    print(f"table @ np.ones((4, 2)) shape={incompatible_product.shape}")
+except ValueError as error:
+    print(f"table @ np.ones((4, 2)) error: {error}")
+
+# AI 초안: 여섯 덧셈 쌍의 결과 shape 또는 오류를 출력해 예측과 비교한다.
+broadcast_cases = [
+    (np.ones((4, 3), dtype=int), np.ones((4,), dtype=int)),
+    (np.ones((4, 3), dtype=int), np.ones((4, 1), dtype=int)),
+    (np.ones((4,), dtype=int), np.ones((4, 1), dtype=int)),
+    (np.ones((1, 4), dtype=int), np.ones((4, 1), dtype=int)),
+    (np.ones((2, 3), dtype=int), np.ones((3,), dtype=int)),
+    (np.ones((2, 3), dtype=int), np.ones((4, 3), dtype=int)),
+]
+
+for left_array, right_array in broadcast_cases:
+    try:
+        broadcast_result = left_array + right_array
+        print(f"{left_array.shape} + {right_array.shape} -> {broadcast_result.shape}")
+    except ValueError as error:
+        print(f"{left_array.shape} + {right_array.shape} -> ValueError: {str(error).rstrip()}")
+
+# AI 초안: 열별 평균을 빼고 실행 후 평균과 결과 shape 및 값을 확인한다.
+column_mean = np.mean(table, axis=0)
+centered_table = table - column_mean
+print(f"column_mean={column_mean} shape={column_mean.shape}")
+print(f"table - column_mean={centered_table} shape={centered_table.shape}")
+
+# AI 초안: 행 평균을 바로 뺄 때의 오류와 (4, 1)로 바꾼 뒤 결과 shape을 확인한다.
+row_mean = np.mean(table, axis=1)
+print(f"row_mean={row_mean} shape={row_mean.shape}")
+try:
+    row_centered_table = table - row_mean
+except ValueError as error:
+    print(f"table - row_mean error: {error}")
+
+row_mean_column = row_mean.reshape(4, 1)
+row_centered_table = table - row_mean_column
+print(f"row_mean reshaped shape={row_mean_column.shape}")
+print(f"table - row_mean reshaped shape={row_centered_table.shape}")
